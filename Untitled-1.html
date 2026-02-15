@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вектор - Официальный сайт</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('background.png') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            color: #333;
+            
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .logo-text h1 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 3px;
+            font-weight: 600;
+        }
+
+        .logo-text p {
+            color: #667eea;
+            font-size: 12px;
+        }
+
+        /* Исправленная навигация */
+        nav {
+            flex: 1;
+            padding: 0 15px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            flex-wrap: nowrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 15px;
+            min-width: 120px;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        nav a.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: white;
+        }
+
+        .hero {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 60px 0;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            color: #333;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .content-section {
+            background:  rgba(255, 255, 255, 0.7);
+            padding: 40px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            display: inline-block;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .about-item {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .about-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-item h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .prospects-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .prospects-list li {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .prospects-list li::before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .requirement-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .requirement-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .documents-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .documents-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .documents-list li:last-child {
+            border-bottom: none;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card i {
+            font-size: 40px;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .info-item h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .contact-info h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .contact-item {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-item i {
+            color: #667eea;
+            font-size: 20px;
+            margin-top: 3px;
+        }
+
+        .map-container {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin: 30px 0;
+            height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            border: none;
+        }
+
+        /* Новости */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .news-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            transition: transform 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .news-date {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        /* Направления обучения */
+        .directions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .direction-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s ease;
+            border-top: 5px solid #667eea;
+            text-align: center;
+        }
+
+        .direction-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .direction-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .direction-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        footer {
+            background: white;
+            padding: 40px 0;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            color: #666;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                padding: 0 5px;
+            }
+
+            nav ul {
+                gap: 5px;
+                overflow-x: auto;
+                padding: 5px 0;
+            }
+
+            nav a {
+                min-width: 100px;
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+
+            .about-grid,
+            .contact-grid,
+            .news-grid,
+            .directions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <!-- ЗДЕСЬ ВСТАВЬТЕ СВОЮ ЭМБЛЕМУ -->
+                        <img src="C:\Users\iluha\OneDrive\Рабочий стол\сайт\vector_emblem.png" alt="Эмблема колледжа Вектор">
+                    </div>
+                    <div class="logo-text">
+                        <h1>Вектор</h1>
+                        <p>Официальный сайт</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="tab-link active" data-tab="about">О колледже</a></li>
+                        <li><a href="#" class="tab-link" data-tab="applicant">Абитуриенту</a></li>
+                        <li><a href="#" class="tab-link" data-tab="student">Студенту</a></li>
+                        <li><a href="#" class="tab-link" data-tab="info">Сведения о колледже</a></li>
+                        <li><a href="#" class="tab-link" data-tab="contacts">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Добро пожаловать в колледж "Вектор"!</h2>
+            <p>Мы предоставляем качественное образование и помогаем студентам достигать своих целей</p>
+            <a href="#" class="btn">Узнать больше</a>
+        </section>
+
+        <!-- О колледжа -->
+        <section id="about" class="content-section active">
+            <h2 class="section-title">О колледже</h2>
+            <p>Колледж "Вектор" был основан в 2005 году и за годы своей работы зарекомендовал себя как одно из лучших средних специальных учебных заведений региона. Мы гордимся нашими традициями, высококвалифицированным преподавательским составом и современной материально-технической базой.</p>
+            
+            <div class="about-grid">
+                <div class="about-item">
+                    <h3>Миссия</h3>
+                    <p>Обеспечение доступного качественного среднего профессионального образования, способствующего успешной социализации и профессиональному развитию личности в условиях современного общества.</p>
+                </div>
+                <div class="about-item">
+                    <h3>Ценности</h3>
+                    <p>Мы ценим знания, профессионализм, честность, уважение к личности и стремление к постоянному самосовершенствованию. Наши студенты - это будущее нашей страны.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px; margin-bottom: 20px; color: #667eea;">Наши преимущества:</h3>
+            <ul class="prospects-list">
+                <li>Современное оборудование и учебные классы</li>
+                <li>Опытные преподаватели с практическим опытом</li>
+                <li>Широкие возможности для трудоустройства</li>
+                <li>Разнообразные формы внеучебной деятельности</li>
+                <li>Доступное и качественное образование</li>
+            </ul>
+
+            <!-- Направления обучения -->
+            <h3 style="margin-top: 60px; margin-bottom: 30px; color: #667eea; border-bottom: 3px solid #667eea; padding-bottom: 10px;">Направления обучения</h3>
+            
+            <div class="directions-grid">
+                <div class="direction-card">
+                    <div class="direction-icon">🏭</div>
+                    <h3>Промышленность и автоматизация</h3>
+                    <p>Подготовка специалистов в области промышленного производства, автоматизации технологических процессов и систем управления производством.</p>
+                </div>
+                <div class="direction-card">
+                    <div class="direction-icon">💻</div>
+                    <h3>Информационные технологии</h3>
+                    <p>Обучение современным технологиям программирования, разработке программного обеспечения, сетевым технологиям и информационной безопасности.</p>
+                </div>
+                <div class="direction-card">
+                    <div class="direction-icon">🔌</div>
+                    <h3>Электроника и электротехника</h3>
+                    <p>Подготовка специалистов в области проектирования, монтажа и эксплуатации электронных устройств, электрических сетей и систем автоматики.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 60px; margin-bottom: 25px; color: #667eea; border-bottom: 3px solid #667eea; padding-bottom: 10px;">Новости колледжа</h3>
+            
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-date">📅 10 февраля 2026</div>
+                    <h3>Открытие нового компьютерного класса</h3>
+                    <p>В колледже открылся современный компьютерный класс с новейшим оборудованием. Это позволит студентам изучать современные технологии на самом высоком уровне.</p>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">📅 5 февраля 2026</div>
+                    <h3>Победа в городской олимпиаде</h3>
+                    <p>Наши студенты заняли первое место в городской олимпиаде по информатике. Поздравляем команду с заслуженной победой!</p>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">📅 1 февраля 2026</div>
+                    <h3>День открытых дверей</h3>
+                    <p>Приглашаем всех желающих на День открытых дверей, который состоится 15 февраля в 12:00. Вы сможете познакомиться с нашими специальностями и преподавателями.</p>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">📅 28 января 2026</div>
+                    <h3>Новый набор на 2026 год</h3>
+                    <p>Объявлен набор абитуриентов на 2026 учебный год. Прием документов начинается с 20 июня. Успейте подать заявление!</p>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">📅 25 января 2026</div>
+                    <h3>Международное сотрудничество</h3>
+                    <p>Колледж подписал соглашение о сотрудничестве с образовательными учреждениями Германии. Теперь наши студенты смогут проходить практику за рубежом.</p>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">📅 20 января 2026</div>
+                    <h3>Стипендиальные программы</h3>
+                    <p>Объявлены именные стипендии для отличников. Размер стипендии увеличен на 30%. Подробности уточняйте в деканате.</p>
+                </div>
+            </div>
+            
+            <!-- Карта внизу главной страницы -->
+            <div class="map-container">
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=36.225766%2C54.486952&z=15" 
+                        frameborder="0" 
+                        allowfullscreen="true">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- Абитуриенту -->
+        <section id="applicant" class="content-section">
+            <h2 class="section-title">Абитуриенту</h2>
+            <p>Добро пожаловать, дорогие абитуриенты! Мы рады помочь вам сделать первый шаг к успешному будущему. На этой странице вы найдете всю необходимую информацию о поступлении в наш колледж.</p>
+            
+            <div class="requirements-grid">
+                <div class="requirement-card">
+                    <h3>Специальности</h3>
+                    <p><strong>Промышленность и автоматизация:</strong></p>
+                    <p>• Технология машиностроения</p>
+                    <p>• Автоматизация технологических процессов</p>
+                    <p><strong>Информационные технологии:</strong></p>
+                    <p>• Программирование</p>
+                    <p>• Информационные системы</p>
+                    <p><strong>Электроника и электротехника:</strong></p>
+                    <p>• Монтаж и эксплуатация электрооборудования</p>
+                    <p>• Электронные приборы и устройства</p>
+                </div>
+                <div class="requirement-card">
+                    <h3>Документы для поступления</h3>
+                    <ul class="documents-list">
+                        <li>Паспорт (оригинал и копия)</li>
+                        <li>Аттестат об основном общем образовании</li>
+                        <li>4 фотографии 3×4 см</li>
+                        <li>Медицинская справка формы 086-У</li>
+                        <li>СНИЛС</li>
+                    </ul>
+                </div>
+                <div class="requirement-card">
+                    <h3>Сроки приема</h3>
+                    <p><strong>Начало приема:</strong> 20 июня</p>
+                    <p><strong>Окончание приема:</strong> 15 августа</p>
+                    <p><strong>Начало занятий:</strong> 1 сентября</p>
+                    <p style="margin-top: 15px; color: #667eea;"><strong>Внимание!</strong> Прием документов осуществляется как в очном, так и в электронном формате.</p>
+                </div>
+            </div>
+
+            <div class="contact-info" style="margin-top: 30px;">
+                <h3>Контактная информация приемной комиссии</h3>
+                <p><strong>Телефон:</strong> +7 (484) 255-XX-XX</p>
+                <p><strong>Email:</strong> priem@vektor-college.ru</p>
+                <p><strong>График работы:</strong> Пн-Пт: 9:00-18:00, Сб: 10:00-15:00</p>
+            </div>
+        </section>
+
+        <!-- Студенту -->
+        <section id="student" class="content-section">
+            <h2 class="section-title">Студенту</h2>
+            <p>Дорогие студенты! На этой странице вы найдете всю необходимую информацию для успешной учебы в нашем колледже. Мы стремимся создать комфортные условия для вашего обучения и развития.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div style="font-size: 40px; margin-bottom: 15px;">📅</div>
+                    <h3>Расписание</h3>
+                    <p>Актуальное расписание занятий доступно в личном кабинете студента</p>
+                </div>
+                <div class="service-card">
+                    <div style="font-size: 40px; margin-bottom: 15px;">📚</div>
+                    <h3>Библиотека</h3>
+                    <p>Электронная библиотека с учебниками и методическими материалами</p>
+                </div>
+                <div class="service-card">
+                    <div style="font-size: 40px; margin-bottom: 15px;">🏆</div>
+                    <h3>Степендии</h3>
+                    <p>Информация о стипендиальном обеспечении и материальной поддержке</p>
+                </div>
+                <div class="service-card">
+                    <div style="font-size: 40px; margin-bottom: 15px;">💼</div>
+                    <h3>Трудоустройство</h3>
+                    <p>Помощь в трудоустройстве выпускников и практика на предприятиях</p>
+                </div>
+            </div>
+
+            <div class="info-grid" style="margin-top: 40px;">
+                <div class="info-item">
+                    <h3>Правила внутреннего распорядка</h3>
+                    <p>Студенты обязаны соблюдать установленные правила поведения, посещать занятия согласно расписанию и выполнять все учебные задания в установленные сроки.</p>
+                </div>
+                <div class="info-item">
+                    <h3>Общежитие</h3>
+                    <p>Колледж предоставляет места в общежитии для иногородних студентов. Условия проживания комфортные, с необходимой мебелью и бытовыми удобствами.</p>
+                </div>
+                <div class="info-item">
+                    <h3>Внеучебная деятельность</h3>
+                    <p>Работают различные кружки, спортивные секции, студенческий совет. Регулярно проводятся культурные мероприятия, олимпиады и конкурсы.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Сведения о колледже -->
+        <section id="info" class="content-section">
+            <h2 class="section-title">Сведения о колледже</h2>
+            <p>Полная и актуальная информация о нашем образовательном учреждении в соответствии с требованиями законодательства РФ.</p>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>Основные сведения</h3>
+                    <p><strong>Полное наименование:</strong> Колледж "Вектор"</p>
+                    <p><strong>Год основания:</strong> 2005</p>
+                    <p><strong>Лицензия:</strong> № XXX от 01.01.2020</p>
+                    <p><strong>Аккредитация:</strong> Действующая</p>
+                </div>
+                <div class="info-item">
+                    <h3>Структура и органы управления</h3>
+                    <p>Директор, заместители директора по учебной, воспитательной работе и административно-хозяйственной части, педагогический совет, общее собрание работников.</p>
+                </div>
+                <div class="info-item">
+                    <h3>Документы</h3>
+                    <p>Устав колледжа, лицензия, свидетельство об аккредитации, локальные нормативные акты, отчеты о результатах самообследования.</p>
+                </div>
+                <div class="info-item">
+                    <h3>Образование</h3>
+                    <p>Реализуются программы подготовки специалистов среднего звена по очной форме обучения. Срок обучения: 2 года 10 месяцев на базе 9 классов.</p>
+                </div>
+                <div class="info-item">
+                    <h3>Педагогический состав</h3>
+                    <p>В штате колледжа работают 65 преподавателей, из них 70% имеют высшую и первую квалификационную категорию, 12 кандидатов наук.</p>
+                </div>
+                <div class="info-item">
+                    <h3>Материально-техническое обеспечение</h3>
+                    <p>20 специализированных кабинетов, компьютерные классы, лаборатории, библиотека с читальным залом, спортивный и актовый залы, столовая.</p>
+                </div>
+            </div>
+
+            <div class="contact-info" style="margin-top: 30px;">
+                <h3>Финансово-хозяйственная деятельность</h3>
+                <p>Колледж финансируется за счет средств учредителя. Предусмотрены скидки для отличников и многодетных семей. Информация о закупках размещается на официальном сайте ЕИС.</p>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section id="contacts" class="content-section">
+            <h2 class="section-title">Контакты</h2>
+            <p>Свяжитесь с нами для получения дополнительной информации или решения возникших вопросов.</p>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Адрес и контакты</h3>
+                    <div class="contact-item">
+                        <div style="font-size: 20px;">📍</div>
+                        <div><strong>Адрес:</strong> 248000, г. Калуга, 1-й Академический пр., д. 5</div>
+                    </div>
+                    <div class="contact-item">
+                        <div style="font-size: 20px;">📞</div>
+                        <div><strong>Телефон:</strong> +7 (484) 255-45-67</div>
+                    </div>
+                    <div class="contact-item">
+                        <div style="font-size: 20px;">📧</div>
+                        <div><strong>Email:</strong> info@vektor-college.ru</div>
+                    </div>
+                    <div class="contact-item">
+                        <div style="font-size: 20px;">🕒</div>
+                        <div><strong>Режим работы:</strong> Пн-Пт: 8:00-19:00, Сб: 9:00-15:00, Вс: выходной</div>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://yandex.ru/map-widget/v1/?ll=36.225766%2C54.486952&z=15" 
+                            frameborder="0" 
+                            allowfullscreen="true">
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="contact-info" style="margin-top: 30px;">
+                <h3>Обратная связь</h3>
+                <p>Вы можете отправить сообщение через форму на сайте или написать на электронную почту. Мы ответим на все ваши вопросы в течение 2 рабочих дней.</p>
+                <div style="margin-top: 20px; padding: 20px; background: #e8e9ff; border-radius: 10px;">
+                    <h4 style="color: #667eea; margin-bottom: 15px;">Дирекция:</h4>
+                    <p><strong>Директор:</strong> Петров Петр Петрович</p>
+                    <p><strong>Приемная директора:</strong> +7 (484) 255-45-68</p>
+                    <p><strong>Email директора:</strong> director@vektor-college.ru</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2026 Колледж "Вектор". Все права защищены.</p>
+                <p>248000, г. Калуга, 1-й Академический пр., д. 5</p>
+                <p>Телефон: +7 (484) 255-45-67 | Email: info@vektor-college.ru</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabLinks = document.querySelectorAll('.tab-link');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            tabLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Убираем активный класс у всех ссылок
+                    tabLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // Добавляем активный класс текущей ссылке
+                    this.classList.add('active');
+                    
+                    // Скрываем все секции
+                    contentSections.forEach(section => section.classList.remove('active'));
+                    
+                    // Показываем нужную секцию
+                    const tabId = this.getAttribute('data-tab');
+                    let sectionId;
+                    
+                    switch(tabId) {
+                        case 'about': sectionId = 'about'; break;
+                        case 'applicant': sectionId = 'applicant'; break;
+                        case 'student': sectionId = 'student'; break;
+                        case 'info': sectionId = 'info'; break;
+                        case 'contacts': sectionId = 'contacts'; break;
+                    }
+                    
+                    document.getElementById(sectionId).classList.add('active');
+                    
+                    // Прокручиваем к началу контента
+                    window.scrollTo({
+                        top: document.querySelector('main').offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+    <!-- Чат-бот в правом нижнем углу -->
+<div class="chatbot-wrapper">
+    <!-- Кнопка вызова чат-бота -->
+    <button class="chatbot-toggle" id="chatbotToggle">
+        <span class="chatbot-icon">💬</span>
+        <span class="chatbot-badge" id="unreadBadge">0</span>
+    </button>
+    
+    <!-- Окно чата -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <span class="chatbot-avatar">🎓</span>
+                <div>
+                    <h3>Ассистент колледжа "Вектор"</h3>
+                    <p>Онлайн • Отвечает мгновенно</p>
+                </div>
+            </div>
+            <button class="chatbot-close" id="chatbotClose">×</button>
+        </div>
+        
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    <p>Здравствуйте! 👋 Я — виртуальный помощник колледжа "Вектор".</p>
+                    <p>Задайте мне любой вопрос о поступлении, специальностях или документах, и я постараюсь помочь!</p>
+                </div>
+                <div class="message-time">Сейчас</div>
+            </div>
+        </div>
+        
+        <div class="chatbot-input-container">
+            <input type="text" id="chatInput" placeholder="Напишите свой вопрос..." autocomplete="off">
+            <button class="send-btn" onclick="sendMessage()">
+                <span>➤</span>
+            </button>
+        </div>
+        
+        <div class="chatbot-suggestions">
+            <p>Или выберите популярный вопрос:</p>
+            <div class="suggestions-grid">
+                <button onclick="quickQuestion('Какие документы нужны для поступления?')">📄 Документы</button>
+                <button onclick="quickQuestion('Какие специальности есть в колледже?')">📚 Специальности</button>
+                <button onclick="quickQuestion('Когда начинается прием документов?')">📅 Сроки</button>
+                <button onclick="quickQuestion('Какой адрес колледжа?')">📍 Адрес</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* ОБЯЗАТЕЛЬНЫЕ СТИЛИ ДЛЯ ПРАВИЛЬНОГО ПОЗИЦИОНИРОВАНИЯ */
+.chatbot-wrapper {
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 20px !important;
+    z-index: 99999 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Кнопка вызова чат-бота */
+.chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    position: relative;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 !important;
+}
+
+.chatbot-toggle:hover {
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+}
+
+.chatbot-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #ff4757;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    display: none;
+}
+
+/* Окно чата */
+.chatbot-container {
+    width: 350px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    transform: scale(0.9);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+    position: fixed !important;
+    bottom: 90px !important;
+    right: 20px !important;
+    z-index: 99998 !important;
+}
+
+.chatbot-container.active {
+    transform: scale(1);
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Шапка чата */
+.chatbot-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.chatbot-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chatbot-avatar {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.chatbot-title h3 {
+    font-size: 16px;
+    margin: 0;
+    font-weight: 600;
+}
+
+.chatbot-title p {
+    font-size: 11px;
+    opacity: 0.9;
+    margin: 2px 0 0 0;
+}
+
+.chatbot-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.chatbot-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+/* Сообщения */
+.chatbot-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message {
+    max-width: 85%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    position: relative;
+    animation: messageSlide 0.3s ease;
+    font-size: 14px;
+}
+
+@keyframes messageSlide {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bot-message {
+    align-self: flex-start;
+    background: white;
+    border-bottom-left-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.user-message {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.message-content {
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.message-time {
+    font-size: 10px;
+    opacity: 0.7;
+    margin-top: 6px;
+    text-align: right;
+}
+
+/* Поле ввода */
+.chatbot-input-container {
+    padding: 12px 15px;
+    background: white;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.chatbot-input-container input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.chatbot-input-container input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.send-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.send-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Подсказки */
+.chatbot-suggestions {
+    padding: 12px 15px;
+    background: white;
+    border-top: 1px solid #e0e0e0;
+}
+
+.chatbot-suggestions p {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.suggestions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.suggestions-grid button {
+    padding: 8px;
+    border: 2px solid #e0e0e0;
+    background: #f8f9fa;
+    border-radius: 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    font-weight: 500;
+}
+
+.suggestions-grid button:hover {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+    transform: translateY(-2px);
+}
+
+/* Стили для скроллбара */
+.chatbot-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chatbot-messages::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.chatbot-messages::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+}
+
+.chatbot-messages::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .chatbot-wrapper {
+        bottom: 15px !important;
+        right: 15px !important;
+    }
+    
+    .chatbot-toggle {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+    
+    .chatbot-container {
+        width: 95%;
+        max-width: 400px;
+        bottom: 90px !important;
+        right: 10px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .chatbot-container {
+        height: 90vh;
+        max-height: 600px;
+    }
+    
+    .suggestions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+// База знаний чат-бота
+const knowledgeBase = {
+    // Поступление
+    "поступление": "Для поступления в колледж 'Вектор' необходимо предоставить следующие документы:\n• Паспорт (оригинал и копия)\n• Аттестат об основном общем образовании\n• 4 фотографии 3×4 см\n• Медицинскую справку формы 086-У\n• СНИЛС",
+    
+    "как поступить": "Для поступления в колледж 'Вектор' необходимо предоставить следующие документы:\n• Паспорт (оригинал и копия)\n• Аттестат об основном общем образовании\n• 4 фотографии 3×4 см\n• Медицинскую справку формы 086-У\n• СНИЛС",
+    
+    "процедура поступления": "Процедура поступления проста:\n1. Подайте документы в приемную комиссию\n2. Напишите заявление о приеме\n3. Подождите приказ о зачислении\n4. Заключите договор и начните обучение!\nПрием документов начинается 20 июня.",
+    
+    // Документы
+    "документы": "Необходимые документы для поступления:\n📄 Паспорт (оригинал и копия)\n📄 Аттестат об основном общем образовании\n📄 4 фотографии 3×4 см\n📄 Медицинская справка формы 086-У\n📄 СНИЛС",
+    
+    "какие документы нужны": "Необходимые документы для поступления:\n📄 Паспорт (оригинал и копия)\n📄 Аттестат об основном общем образовании\n📄 4 фотографии 3×4 см\n📄 Медицинская справка формы 086-У\n📄 СНИЛС",
+    
+    "список документов": "Необходимые документы для поступления:\n📄 Паспорт (оригинал и копия)\n📄 Аттестат об основном общем образовании\n📄 4 фотографии 3×4 см\n📄 Медицинская справка формы 086-У\n📄 СНИЛС",
+    
+    "паспорт": "Паспорт необходим для идентификации личности. Нужен оригинал и копии всех заполненных страниц.",
+    
+    "аттестат": "Аттестат об основном общем образовании (9 классов) - основной документ об образовании, необходимый для поступления.",
+    
+    "фотографии": "Нужны 4 фотографии размером 3×4 см. Фотографии должны быть недавними, на белом фоне.",
+    
+    "справка 086-у": "Медицинская справка формы 086-У подтверждает ваше состояние здоровья и отсутствие противопоказаний к обучению. Получить можно в поликлинике по месту жительства.",
+    
+    "снилс": "СНИЛС (страховой номер индивидуального лицевого счета) нужен для оформления документов и получения стипендии.",
+    
+    // Специальности
+    "специальности": "В колледже 'Вектор' представлены три направления подготовки:\n\n🏭 Промышленность и автоматизация:\n   • Технология машиностроения\n   • Автоматизация технологических процессов\n\n💻 Информационные технологии:\n   • Программирование\n   • Информационные системы\n\n🔌 Электроника и электротехника:\n   • Монтаж и эксплуатация электрооборудования\n   • Электронные приборы и устройства",
+    
+    "какие специальности": "В колледже 'Вектор' представлены три направления подготовки:\n\n🏭 Промышленность и автоматизация:\n   • Технология машиностроения\n   • Автоматизация технологических процессов\n\n💻 Информационные технологии:\n   • Программирование\n   • Информационные системы\n\n🔌 Электроника и электротехника:\n   • Монтаж и эксплуатация электрооборудования\n   • Электронные приборы и устройства",
+    
+    "направления": "В колледже 'Вектор' представлены три направления подготовки:\n🏭 Промышленность и автоматизация\n💻 Информационные технологии\n🔌 Электроника и электротехника",
+    
+    "промышленность": "Направление 'Промышленность и автоматизация' включает специальности:\n• Технология машиностроения\n• Автоматизация технологических процессов и производств",
+    
+    "информатика": "Направление 'Информационные технологии' включает специальности:\n• Программирование (разработка ПО, веб-приложений)\n• Информационные системы (администрирование, базы данных)",
+    
+    "электроника": "Направление 'Электроника и электротехника' включает специальности:\n• Монтаж и эксплуатация электрооборудования промышленных предприятий\n• Электронные приборы и устройства",
+    
+    "программирование": "Специальность 'Программирование' входит в направление 'Информационные технологии'. Вы научитесь разрабатывать программное обеспечение, веб-приложения и работать с базами данных. Срок обучения: 2 года 10 месяцев на базе 9 классов.",
+    
+    "технология машиностроения": "Специальность 'Технология машиностроения' готовит специалистов для работы на промышленных предприятиях. Вы научитесь разрабатывать технологические процессы и управлять производством.",
+    
+    // Сроки
+    "сроки": "📅 Важные даты для абитуриентов:\n• Начало приема документов: 20 июня\n• Окончание приема документов: 15 августа\n• Начало занятий: 1 сентября",
+    
+    "когда начинается прием": "Прием документов на 2026 учебный год начинается 20 июня.",
+    
+    "когда заканчивается прием": "Прием документов заканчивается 15 августа.",
+    
+    "когда начинаются занятия": "Занятия начинаются 1 сентября.",
+    
+    "даты приема": "📅 Важные даты для абитуриентов:\n• Начало приема документов: 20 июня\n• Окончание приема документов: 15 августа\n• Начало занятий: 1 сентября",
+    
+    // Адрес и контакты
+    "адрес": "📍 Наш адрес:\n248000, г. Калуга, 1-й Академический проспект, дом 5",
+    
+    "где находится": "📍 Наш адрес:\n248000, г. Калуга, 1-й Академический проспект, дом 5",
+    
+    "местоположение": "📍 Наш адрес:\n248000, г. Калуга, 1-й Академический проспект, дом 5",
+    
+    "телефон": "📞 Контактные телефоны:\n• Приемная комиссия: +7 (484) 255-45-67\n• Приемная директора: +7 (484) 255-45-68",
+    
+    "контакты": "📞 Контактные телефоны:\n• Приемная комиссия: +7 (484) 255-45-67 (Пн-Пт: 9:00-18:00, Сб: 10:00-15:00)\n• Приемная директора: +7 (484) 255-45-68 (Пн-Пт: 8:00-19:00)\n📧 Email: info@vektor-college.ru",
+    
+    "email": "📧 Электронная почта:\n• Приемная комиссия: priem@vektor-college.ru\n• Общий: info@vektor-college.ru",
+    
+    "режим работы": "🕐 Режим работы:\n• Понедельник-Пятница: 8:00-19:00\n• Суббота: 9:00-15:00\n• Воскресенье: выходной",
+    
+    // Обучение
+    "стоимость": "Колледж финансируется за счет средств учредителя. Предусмотрены скидки для отличников и многодетных семей. Подробную информацию можно получить в приемной комиссии по телефону +7 (484) 255-45-67.",
+    
+    "платно или бесплатно": "Колледж финансируется за счет средств учредителя. Предусмотрены скидки для отличников и многодетных семей.",
+    
+    "бюджет": "Обучение в колледже платное, но действуют скидки для отличников и многодетных семей. Подробности уточняйте в приемной комиссии.",
+    
+    "форма обучения": "Обучение осуществляется по очной форме. Срок обучения: 2 года 10 месяцев на базе 9 классов.",
+    
+    "очное обучение": "Обучение осуществляется по очной форме с ежедневными занятиями в колледже.",
+    
+    "заочное обучение": "В нашем колледже обучение осуществляется только в очной форме. Заочная форма обучения не предусмотрена.",
+    
+    // Общежитие
+    "общежитие": "Колледж предоставляет места в общежитии для иногородних студентов. Условия проживания комфортные, с необходимой мебелью и бытовыми удобствами. Стоимость проживания уточняйте в деканате.",
+    
+    "где жить": "Колледж предоставляет места в общежитии для иногородних студентов. Условия проживания комфортные, с необходимой мебелью и бытовыми удобствами.",
+    
+    "проживание": "Колледж предоставляет места в общежитии для иногородних студентов. Условия проживания комфортные, с необходимой мебелью и бытовыми удобствами.",
+    
+    // Стипендии
+    "стипендия": "Объявлены именные стипендии для отличников. Размер стипендии увеличен на 30%. Также предусмотрены социальные стипендии для студентов из малообеспеченных семей. Подробности уточняйте в деканате.",
+    
+    "пособия": "Объявлены именные стипендии для отличников. Размер стипендии увеличен на 30%. Также предусмотрены социальные стипендии для студентов из малообеспеченных семей.",
+    
+    // День открытых дверей
+    "день открытых дверей": "Приглашаем всех желающих на День открытых дверей! Дата проведения: 15 февраля в 12:00. Вы сможете познакомиться с нашими специальностями, преподавателями и посмотреть на учебные классы.",
+    
+    "открытые двери": "Приглашаем всех желающих на День открытых дверей! Дата проведения: 15 февраля в 12:00. Вы сможете познакомиться с нашими специальностями, преподавателями и посмотреть на учебные классы.",
+    
+    // Прочее
+    "кто ты": "Я — виртуальный помощник колледжа 'Вектор'. Могу ответить на вопросы о поступлении, специальностях, документах и других аспектах обучения в нашем колледже.",
+    
+    "привет": "Здравствуйте! 👋 Я — виртуальный помощник колледжа 'Вектор'. Чем могу помочь?",
+    
+    "здравствуйте": "Здравствуйте! 👋 Я — виртуальный помощник колледжа 'Вектор'. Чем могу помочь?",
+    
+    "пока": "До свидания! Если у вас возникнут вопросы о поступлении в колледж 'Вектор', обращайтесь снова. Удачи! 🎓",
+    
+    "спасибо": "Пожалуйста! Рад был помочь. Если у вас возникнут еще вопросы, обращайтесь! 😊"
+};
+
+// Синонимы для лучшего поиска
+const synonyms = {
+    "поступать": ["поступить", "поступление", "зачисление"],
+    "учиться": ["обучение", "занятия", "студент"],
+    "платить": ["стоимость", "цена", "бюджет", "деньги"],
+    "жить": ["общежитие", "проживание", "жилье"],
+    "учеба": ["обучение", "занятия", "программа"]
+};
+
+// Глобальные переменные
+let unreadCount = 0;
+let isBotTyping = false;
+
+// Функции управления чат-ботом
+function toggleChatbot() {
+    const container = document.getElementById('chatbotContainer');
+    const toggleBtn = document.getElementById('chatbotToggle');
+    const badge = document.getElementById('unreadBadge');
+    
+    container.classList.toggle('active');
+    toggleBtn.classList.toggle('active');
+    
+    // Сбрасываем счетчик непрочитанных сообщений
+    if (container.classList.contains('active')) {
+        unreadCount = 0;
+        badge.style.display = 'none';
+        badge.textContent = '0';
+    }
+}
+
+function closeChatbot() {
+    const container = document.getElementById('chatbotContainer');
+    const toggleBtn = document.getElementById('chatbotToggle');
+    
+    container.classList.remove('active');
+    toggleBtn.classList.remove('active');
+}
+
+// Отправка сообщения
+function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const message = input.value.trim();
+    
+    if (message === '') return;
+    
+    // Добавляем сообщение пользователя
+    addMessage(message, 'user');
+    input.value = '';
+    
+    // Прокручиваем вниз
+    scrollToBottom();
+    
+    // Имитируем "печатание" бота
+    isBotTyping = true;
+    
+    setTimeout(() => {
+        const answer = getAnswer(message);
+        addMessage(answer, 'bot');
+        isBotTyping = false;
+        scrollToBottom();
+    }, 1000);
+}
+
+// Быстрый вопрос из подсказок
+function quickQuestion(question) {
+    const input = document.getElementById('chatInput');
+    input.value = question;
+    sendMessage();
+}
+
+// Добавление сообщения в чат
+function addMessage(text, type) {
+    const messagesDiv = document.getElementById('chatMessages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${type}-message`;
+    
+    // Форматируем текст с переносами строк
+    const formattedText = text.replace(/\n/g, '<br>');
+    
+    messageDiv.innerHTML = `
+        <div class="message-content">
+            <p>${formattedText}</p>
+        </div>
+        <div class="message-time">${getCurrentTime()}</div>
+    `;
+    
+    messagesDiv.appendChild(messageDiv);
+}
+
+// Прокрутка вниз
+function scrollToBottom() {
+    const messagesDiv = document.getElementById('chatMessages');
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+// Текущее время
+function getCurrentTime() {
+    const now = new Date();
+    const hours = now.getHours().toString().padStart(2, '0');
+    const minutes = now.getMinutes().toString().padStart(2, '0');
+    return `${hours}:${minutes}`;
+}
+
+// Получение ответа от "нейросети"
+function getAnswer(question) {
+    const lowerQuestion = question.toLowerCase();
+    
+    // Удаляем знаки препинания
+    const cleanQuestion = lowerQuestion.replace(/[^\w\sа-яё]/gi, '');
+    
+    // Проверяем точное совпадение
+    for (const [key, answer] of Object.entries(knowledgeBase)) {
+        if (cleanQuestion.includes(key)) {
+            return answer;
+        }
+    }
+    
+    // Проверяем каждое слово вопроса
+    const words = cleanQuestion.split(/\s+/);
+    
+    for (const word of words) {
+        // Проверяем синонимы
+        for (const [mainWord, syns] of Object.entries(synonyms)) {
+            if (syns.includes(word)) {
+                // Возвращаем ответ по основному слову
+                for (const [key, answer] of Object.entries(knowledgeBase)) {
+                    if (key.includes(mainWord)) {
+                        return answer;
+                    }
+                }
+            }
+        }
+        
+        // Проверяем частичное совпадение
+        for (const [key, answer] of Object.entries(knowledgeBase)) {
+            if (key.includes(word) || word.includes(key)) {
+                return answer;
+            }
+        }
+    }
+    
+    // Если не нашли ответ - предлагаем связаться
+    return `К сожалению, я не нашел ответа на ваш вопрос "${question}".\n\n📞 Пожалуйста, свяжитесь с приемной комиссией:\n• Телефон: +7 (484) 255-45-67\n• Email: info@vektor-college.ru\n• Адрес: г. Калуга, 1-й Академический пр., д. 5`;
+}
+
+// Обработчики событий
+document.addEventListener('DOMContentLoaded', function() {
+    const toggleBtn = document.getElementById('chatbotToggle');
+    const closeBtn = document.getElementById('chatbotClose');
+    const input = document.getElementById('chatInput');
+    
+    toggleBtn.addEventListener('click', toggleChatbot);
+    closeBtn.addEventListener('click', closeChatbot);
+    
+    // Отправка по нажатию Enter
+    input.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter' && !isBotTyping) {
+            sendMessage();
+        }
+    });
+    
+    // Автофокус при открытии чата
+    const container = document.getElementById('chatbotContainer');
+    toggleBtn.addEventListener('click', function() {
+        if (container.classList.contains('active')) {
+            setTimeout(() => {
+                input.focus();
+            }, 300);
+        }
+    });
+});
+</script>
+</body>
+</html>
